@@ -66,12 +66,12 @@ nav{padding-top:max(12px,env(safe-area-inset-top))}nav.s{padding-top:max(6px,env
 @media(max-width:960px){.links{display:none}.burger{display:flex}}@media(max-width:560px){.nwa{display:none}.logo img{height:46px}}
 </style>
 <div id="bar"></div>
-<div id="menu" aria-hidden="true"><a href="#katalog">Katalog &amp; order</a><a href="#reservasi" data-res="rombongan">Reservasi</a><a href="#fasilitas">Fasilitas</a><a href="#sablon">Booth sablon</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a><a class="btn bgold js-wa" href="https://wa.me/6285758728198">Chat WhatsApp</a></div>
+<div id="menu" aria-hidden="true"><a href="#katalog">Katalog &amp; order</a><a href="#reservasi" data-res="rombongan">Reservasi</a><a href="#fasilitas">Fasilitas</a><a href="#sablon">Booth sablon</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a><a class="btn bgold js-form" data-topic="info" href="#">Hubungi kami</a></div>
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Batu Story, ke atas"><img src="img/logo.webp" width="1136" height="531" alt="Logo Batu Story – Pusat Oleh-Oleh & Rumah Makan Kota Batu"></a>
     <div class="links"><a href="#katalog">Katalog</a><a href="#sablon">Sablon</a><a href="#fasilitas">Fasilitas</a><a href="#reservasi">Reservasi</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a></div>
-    <div class="nr"><a class="btn bg nwa js-wa" href="https://wa.me/6285758728198">Order via WA</a><button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+    <div class="nr"><a class="btn bg nwa js-form" data-topic="order" href="#">Order / Tanya</a><button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
   </div>
 </nav>
 
@@ -209,12 +209,66 @@ nav:not(.s) .logo{opacity:0;transform:translateY(-10px);pointer-events:none}
 #sheet h3{display:flex;justify-content:space-between;align-items:center}#sheet h3 button{width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);cursor:pointer;font-size:18px}
 .li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--mint2)}.li span{font-weight:600}
 .li .qty{display:flex;flex:none;width:140px}
-#sheet label{display:grid;gap:6px;font-weight:700;font-size:14px;margin-top:14px;color:var(--g3)}
+#sheet .err{margin-top:10px}#sheet .two{margin-top:0}#sheet label{display:grid;gap:6px;font-weight:700;font-size:14px;margin-top:14px;color:var(--g3)}
 @media(max-width:480px){#cartbar button.v{display:none}}
 </style>
+<style>
+/* quick contact form modal */
+#cf{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(4,22,11,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cf.o{display:flex;animation:fade .25s}
+#cf .bx{width:min(620px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:up .45s cubic-bezier(.2,.8,.2,1)}
+.cfh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--brand);color:#fff}
+.cfh img{width:54px;height:auto;background:#fff;border-radius:12px;padding:4px 6px;flex:none}
+.cfh div{flex:1;min-width:0}.cfh b{display:block;font-family:"Playfair Display",serif;font-size:20px;line-height:1.2}.cfh small{color:#e2f7e8;font-size:13.5px}
+.cfh button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+#cfForm{padding:20px clamp(18px,3vw,26px) 24px;display:grid;gap:14px}
+.cfl{font-weight:700;font-size:14px;color:var(--g3);margin:0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 button{min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--mint2);background:#fff;color:var(--g2);font-weight:700;font-size:14px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chips2 button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--g)}
+.cfnote{margin:0;font-size:13.5px;color:var(--mute);background:var(--mint);border-radius:12px;padding:10px 12px}.cfnote a{color:var(--g2);font-weight:700}
+.cfacts{display:grid;gap:10px}
+.cfdirect{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:#128c4a;border:2px solid #25d366;background:#f1fdf5}
+.cfdirect svg{width:20px;height:20px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.8,.2,1);width:min(520px,calc(100% - 24px));background:#0b3d1e;color:#fff;border:1px solid rgba(244,207,87,.5);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+#toast.show{transform:translate(-50%,0)}
+#toast i{flex:none;width:40px;height:40px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;font-size:20px}
+#toast div{flex:1;min-width:0;font-size:14px;line-height:1.4}#toast b{display:block;font-size:15px}
+#toast a{flex:none;color:#3a2800;background:var(--goldg);text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px}
+#toast button{flex:none;border:0;background:transparent;color:#bfe3c9;font-size:18px;cursor:pointer;width:32px;height:32px}
+@media(max-width:480px){.cfh small{display:none}.cfh b{font-size:19px}}
+@media(max-width:760px){#toast{bottom:calc(90px + env(safe-area-inset-bottom))}#cf{align-items:flex-end;padding-bottom:max(10px,env(safe-area-inset-bottom))}#cf .bx{border-radius:24px}}
+</style>
+<div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfT" aria-hidden="true">
+  <div class="bx">
+    <div class="cfh"><img src="img/logo.webp" alt="" width="1136" height="531"><div><b id="cfT">Hubungi Batu Story</b><small>Isi singkat, pesan rapi langsung terkirim ke WhatsApp kami</small></div><button type="button" id="cfX" aria-label="Tutup formulir">✕</button></div>
+    <form id="cfForm" novalidate>
+      <p class="cfl" id="cfTopL">Keperluan Anda</p>
+      <div class="chips2" id="cfTop" role="group" aria-labelledby="cfTopL"></div>
+      <p class="cfnote" id="cfNote" hidden></p>
+      <div class="two">
+        <label>Nama *<input id="cfNama" autocomplete="name" placeholder="Nama Anda / instansi"></label>
+        <label>No. WhatsApp *<input id="cfHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx"></label>
+      </div>
+      <div class="two" id="cfVisit">
+        <label><span id="cfTglL">Rencana tanggal kunjungan</span><input id="cfTgl" type="date"></label>
+        <label><span id="cfJmlL">Jumlah orang</span><input id="cfJml" type="number" min="1" inputmode="numeric" placeholder="Contoh: 10"></label>
+      </div>
+      <label>Pesan<textarea id="cfMsg" rows="3"></textarea></label>
+      <div class="sum" id="cfSum" aria-live="polite"></div>
+      <p class="err" id="cfErr" role="alert">Mohon isi nama dan nomor WhatsApp yang benar.</p>
+      <div class="cfacts">
+        <button class="btn bg" type="submit">Kirim via WhatsApp</button>
+        <a class="cfdirect js-wa" href="https://wa.me/6285758728198" data-msg="Halo Batu Story, saya mau tanya info."><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>Atau chat langsung tanpa formulir</a>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"><i>✓</i><div><b id="toB">Pesan siap dikirim</b><span id="toS">Tekan kirim di WhatsApp untuk menyelesaikan.</span></div><a id="toA" href="#" target="_blank" rel="noopener">Buka WA</a><button type="button" id="toX" aria-label="Tutup">✕</button></div>
 <div id="cartbar" aria-live="polite"><div class="ct"><b id="cN">0 item</b><span id="cL">dalam daftar pesanan</span></div><button class="v" id="cV">Lihat daftar</button><button class="btn bgold" id="cS">Kirim pesanan via WA</button></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Daftar pesanan"><div class="bx"><h3>Daftar pesanan <button id="shX" aria-label="Tutup">✕</button></h3><div id="shL"></div>
-<label>Nama<input id="oNama" placeholder="Nama Anda"></label>
+<div class="two"><label>Nama *<input id="oNama" placeholder="Nama Anda" autocomplete="name"></label><label>No. WhatsApp *<input id="oHp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx"></label></div><p class="err" id="oErr" role="alert">Mohon isi nama dan nomor WhatsApp yang benar.</p>
 <label>Ambil di toko / kirim<select id="oCara"><option>Ambil langsung di toko</option><option>Minta dikirim (tanya ongkir)</option></select></label>
 <label>Catatan<textarea id="oCat" rows="2" placeholder="Contoh: untuk 20 orang, minta dikemas per paket"></textarea></label>
 <button class="btn bg" id="shS" style="width:100%;margin-top:18px">Kirim pesanan via WhatsApp</button></div></div>
@@ -450,7 +504,7 @@ input.bad{border-color:#d92d20}
         <div class="rv" style="--d:.1s"><b>Di dalam kompleks</b>Toko oleh-oleh, booth sablon, resto 1.000 pax, Masjid Sulthana, 60 toilet</div>
         <div class="rv" style="--d:.15s"><b>WhatsApp</b>0857-5872-8198 · jam buka dan info terbaru bisa ditanyakan di sini</div>
       </div>
-      <div class="lbtn rv"><a class="btn bg" href="https://www.google.com/maps/search/?api=1&query=Batu+Story+Pusat+Oleh-Oleh+Kota+Batu">Petunjuk arah (Google Maps)</a><a class="btn bw js-wa" data-msg="Halo Batu Story, boleh minta share lokasi?" href="https://wa.me/6285758728198">Minta share lokasi</a></div>
+      <div class="lbtn rv"><a class="btn bg" href="https://www.google.com/maps/search/?api=1&query=Batu+Story+Pusat+Oleh-Oleh+Kota+Batu">Petunjuk arah (Google Maps)</a><a class="btn bw js-form" data-topic="lokasi" href="#">Minta share lokasi</a></div>
     </div>
   </div>
 </section>
@@ -469,7 +523,7 @@ details p{margin:0;padding:0 24px 20px;color:var(--mute)}
     <span class="kick rv">FAQ</span>
     <h2 class="rv">Pertanyaan yang sering ditanyakan</h2>
     <div id="faqList"></div>
-    <div class="cta2 rv"><div><h3>Siap berkunjung atau pesan oleh-oleh?</h3><p>Tim Batu Story membalas lewat WhatsApp.</p></div><a class="btn bgold js-wa" href="https://wa.me/6285758728198">Chat WhatsApp sekarang</a></div>
+    <div class="cta2 rv"><div><h3>Siap berkunjung atau pesan oleh-oleh?</h3><p>Isi formulir singkat, atau langsung chat tim Batu Story di WhatsApp.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn bgold js-form" data-topic="info" href="#">Isi formulir &amp; chat</a> <a class="btn bw js-wa" href="https://wa.me/6285758728198">Chat WA langsung</a></div></div>
   </div>
 </section>
 
@@ -496,13 +550,13 @@ body.cart .fab{transform:translateY(-84px)}
   <div class="wrap">
     <div><span class="lg"><img src="img/logo.webp" width="1136" height="531" alt="Batu Story"></span><p>Pusat Oleh-Oleh &amp; Rumah Makan Kota Batu. Ukir ceritamu di Batu Story, one stop shopping 100 m dari Alun-Alun.</p></div>
     <div><h3>Jelajahi</h3><a href="#katalog">Katalog oleh-oleh</a><a href="#sablon">Booth sablon</a><a href="#fasilitas">Fasilitas rombongan</a><a href="#reservasi">Reservasi</a><a href="#galeri">Galeri</a></div>
-    <div><h3>Hubungi kami</h3><p>WhatsApp: 0857-5872-8198</p><a class="js-wa" href="https://wa.me/6285758728198">Chat sekarang →</a><p>Kota Batu, Jawa Timur</p></div>
+    <div><h3>Hubungi kami</h3><p>WhatsApp: 0857-5872-8198</p><a class="js-form" data-topic="info" href="#">Formulir kontak →</a><a class="js-wa" href="https://wa.me/6285758728198">Chat WA langsung →</a><p>Kota Batu, Jawa Timur</p></div>
     <small>© <span id="yr">2026</span> Batu Story · Pusat Oleh-Oleh &amp; Rumah Makan Kota Batu</small>
   </div>
 </footer>
 <a class="fab js-wa" href="https://wa.me/6285758728198" aria-label="Chat WhatsApp Batu Story"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 
-<div id="bb" role="navigation" aria-label="Aksi cepat"><a href="#katalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Katalog</a><a href="#reservasi" data-res="rombongan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reservasi</a><a class="w js-wa" href="https://wa.me/6285758728198"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>WhatsApp</a></div>
+<div id="bb" role="navigation" aria-label="Aksi cepat"><a href="#katalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Katalog</a><a href="#reservasi" data-res="rombongan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reservasi</a><a class="w js-form" data-topic="info" href="#"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>WhatsApp</a></div>
 
 <script>
 {
@@ -514,7 +568,8 @@ const PIXEL_ID='';
 if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView')}
 const track=(ev,p)=>{try{window.fbq&&fbq('track',ev,p)}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"]'))track('Contact')});
-const open=m=>{track('Lead');const a=document.createElement('a');a.href=wa(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
+const refc=()=>{const d=new Date();return`BS-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.random().toString(36).slice(2,6).toUpperCase()}`};
+const open=m=>{track('Lead');const url=wa(`${m}\n\nKode: ${refc()}\n(dikirim dari website Batu Story)`);const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();toast(url)};
 
 // headline words
 const h=$('h1');let wi=0;
@@ -556,7 +611,9 @@ $('shL').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b
 const sheet=$('sheet'),openSheet=()=>{sheet.classList.add('o');$('shX').focus()},closeSheet=()=>sheet.classList.remove('o');
 $('cV').onclick=openSheet;$('cS').onclick=openSheet;$('shX').onclick=closeSheet;sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 $('shS').onclick=()=>{if(!cart.size)return;const v=id=>$(id).value.trim();
- open(`Halo Batu Story, saya mau pesan oleh-oleh:\n\n${[...cart].map(([k,q],i)=>`${i+1}. ${k} — ${q}`).join('\n')}\n\nNama: ${v('oNama')||'-'}\nPengambilan: ${v('oCara')}\nCatatan: ${v('oCat')||'-'}\n\nMohon info harga dan ketersediaannya. Terima kasih.`)};
+ const bad=[!v('oNama')&&'oNama',!okHp(v('oHp'))&&'oHp'].filter(Boolean);for(const id of ['oNama','oHp'])$(id).classList.toggle('bad',bad.includes(id));
+ if(bad.length){$('oErr').classList.add('on');$(bad[0]).focus();return}$('oErr').classList.remove('on');ME.set({n:v('oNama'),h:v('oHp')});prefill();
+ open(`Halo Batu Story 👋 saya mau pesan oleh-oleh:\n\n${[...cart].map(([k,q],i)=>`${i+1}. ${k} — ${q}`).join('\n')}\n\nNama: ${v('oNama')}\nNo. WA: ${v('oHp')}\nPengambilan: ${v('oCara')}\nCatatan: ${v('oCat')||'-'}\n\nMohon info harga dan ketersediaannya. Terima kasih.`);closeSheet()};
 
 // why
 const WI={pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',bag:'<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',bus:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',food:'<path d="M5 3v8a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>',mosque:'<path d="M12 3c-4 2.5-5 5-5 8h10c0-3-1-5.5-5-8z"/><path d="M6 11h12v10H6zM10 21v-4a2 2 0 0 1 4 0v4"/>',shirt:'<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.7 1.8-2.2 3-4 3s-3.3-1.2-4-3z"/>'};
@@ -614,7 +671,7 @@ let sx=0,sy=0;$('lbs').addEventListener('touchstart',e=>{sx=e.touches[0].clientX
 $('lbs').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(gi+(dx<0?1:-1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeSheet()}if(lb.classList.contains('o')){if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1);if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}});
 // faq
-const FQ=[['Di mana lokasi Batu Story?','Di tengah Kota Batu, sekitar 100 meter dari Alun-Alun Kota Batu dan dekat dengan berbagai objek wisata.'],['Bagaimana cara memesan oleh-oleh?','Pilih produk di katalog, tekan “Tambah ke pesanan”, atur jumlah, lalu kirim daftar lewat WhatsApp. Tim kami membalas dengan harga dan ketersediaan.'],['Apakah bus besar bisa parkir?','Bisa. Halaman parkir kami cukup untuk sekitar 100 bus besar, dengan area drop-off beratap di depan gedung.'],['Bisa makan bersama rombongan?','Bisa. Resto kami berkapasitas hingga 1.000 pax, tersedia area semi-outdoor dan indoor ber-AC, serta panggung untuk acara. Kabari kami lebih dulu agar hidangan siap saat tiba.'],['Bisa sablon kaos di tempat?','Bisa. Pilih kaos polos dan desain objek wisata Batu atau tipografi, lalu disablon langsung di booth kami.'],['Apakah ada tempat ibadah dan toilet?','Ada Masjid Sulthana yang aktif dipakai untuk salat Jumat, serta 60 toilet dengan air dingin dan air hangat.']];
+const FQ=[['Di mana lokasi Batu Story?','Di tengah Kota Batu, sekitar 100 meter dari Alun-Alun Kota Batu dan dekat dengan berbagai objek wisata.'],['Bagaimana cara memesan oleh-oleh?','Pilih produk di katalog, tekan “Tambah ke pesanan”, atur jumlah, isi nama dan nomor WhatsApp, lalu kirim. Bisa juga lewat tombol “Order / Tanya” di menu atas. Tim kami membalas dengan harga dan ketersediaan.'],['Apakah bus besar bisa parkir?','Bisa. Halaman parkir kami cukup untuk sekitar 100 bus besar, dengan area drop-off beratap di depan gedung.'],['Bisa makan bersama rombongan?','Bisa. Resto kami berkapasitas hingga 1.000 pax, tersedia area semi-outdoor dan indoor ber-AC, serta panggung untuk acara. Kabari kami lebih dulu agar hidangan siap saat tiba.'],['Bisa sablon kaos di tempat?','Bisa. Pilih kaos polos dan desain objek wisata Batu atau tipografi, lalu disablon langsung di booth kami.'],['Apakah ada tempat ibadah dan toilet?','Ada Masjid Sulthana yang aktif dipakai untuk salat Jumat, serta 60 toilet dengan air dingin dan air hangat.']];
 $('faqList').innerHTML=FQ.map((f,k)=>`<details class="rv" style="--d:${k*.05}s"${k?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 $('yr').textContent=new Date().getFullYear();
@@ -650,11 +707,55 @@ const rmsg=()=>{const v=id=>($(id)?.value||'').trim(),c=RT[rt];
 function sum(){$('sum').innerHTML='<b>Ringkasan reservasi</b>'+esc(rmsg().join('\n'))}
 $('rForm').addEventListener('input',sum);$('rForm').addEventListener('change',sum);
 $('rForm').addEventListener('submit',e=>{e.preventDefault();
- const need=['rNama','rHp','rTgl'].filter(id=>!$(id).value.trim()||(id==='rHp'&&$(id).value.replace(/\D/g,'').length<9));
+ const need=['rNama','rHp','rTgl'].filter(id=>!$(id).value.trim()||(id==='rHp'&&!okHp($(id).value)));
  for(const id of ['rNama','rHp','rTgl'])$(id).classList.toggle('bad',need.includes(id));
- if(need.length){$('rErr').classList.add('on');$(need[0]).focus();return}$('rErr').classList.remove('on');
- open(`Halo Batu Story, saya mau reservasi.\n\n${rmsg().join('\n')}\n\nMohon konfirmasinya. Terima kasih.`)});
+ if(need.length){$('rErr').classList.add('on');$(need[0]).focus();return}$('rErr').classList.remove('on');ME.set({n:$('rNama').value.trim(),h:$('rHp').value.trim()});prefill();
+ open(`Halo Batu Story 👋 saya mau reservasi.\n\n${rmsg().join('\n')}\n\nMohon konfirmasinya. Terima kasih.`)});
 setTab(rt);
+
+
+// ===== forms -> WhatsApp (contact modal, shared contact, toast) =====
+const ME={get(){try{return JSON.parse(localStorage.getItem('bs_me')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('bs_me',JSON.stringify(Object.assign(ME.get(),o)))}catch(e){}}};
+const okHp=s=>{const d=String(s).replace(/\D/g,'');return d.length>=9&&d.length<=15&&/^(0|62)/.test(d)};
+const prefill=()=>{const m=ME.get();for(const[n,h]of[['cfNama','cfHp'],['rNama','rHp'],['oNama','oHp']]){const a=$(n),b=$(h);if(a&&!a.value&&m.n)a.value=m.n;if(b&&!b.value&&m.h)b.value=m.h}};
+function toast(url){const t=$('toast');$('toA').href=url;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),9000)}
+$('toX').onclick=()=>$('toast').classList.remove('show');
+const TP={
+ info:{t:'Tanya info',m:'Contoh: jam buka, produk tertentu, atau harga',v:1},
+ order:{t:'Order oleh-oleh',m:'Tulis produk & jumlah. Contoh: strudel 5 box, sari apel 2 dus',v:1,tg:'Tanggal ambil / kirim',jl:'Jumlah paket',note:'Ingin memilih dari katalog? <a href="#katalog" data-go="katalog">Buka katalog</a> lalu tekan “Tambah ke pesanan”.'},
+ rombongan:{t:'Rombongan bus',m:'Nama biro, jumlah bus, kebutuhan (belanja / makan / sablon)',v:1,tg:'Tanggal kedatangan',jl:'Jumlah peserta',note:'Untuk detail lengkap (jumlah bus, jam tiba, waktu makan) gunakan <a href="#reservasi" data-go="reservasi" data-r="rombongan">formulir reservasi rombongan</a>.'},
+ resto:{t:'Meja resto / acara',m:'Area (indoor ber-AC / semi-outdoor), jenis acara, menu',v:1,tg:'Tanggal',jl:'Jumlah orang'},
+ sablon:{t:'Sablon kaos',m:'Jumlah kaos, ukuran, dan desain yang diinginkan',v:1,tg:'Tanggal ambil',jl:'Jumlah kaos'},
+ lokasi:{t:'Share lokasi',m:'Contoh: saya dari arah Malang / Surabaya',v:0},
+ travel:{t:'Kerja sama biro travel',m:'Nama biro, kota asal, dan rencana kunjungan rutin',v:0}
+};
+let ct='info';
+$('cfTop').innerHTML=Object.entries(TP).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ct}">${v.t}</button>`).join('');
+$('cfTgl').min=minD;
+function setCT(k){if(!TP[k])k='info';ct=k;const c=TP[k];for(const b of $('cfTop').children)b.setAttribute('aria-pressed',b.dataset.k===k);
+ $('cfMsg').placeholder=c.m;$('cfVisit').style.display=c.v?'':'none';$('cfTglL').textContent=c.tg||'Rencana tanggal kunjungan';$('cfJmlL').textContent=c.jl||'Jumlah orang';
+ const n=$('cfNote');n.hidden=!c.note;n.innerHTML=c.note||'';cfSum()}
+const cfLines=()=>{const v=id=>$(id).value.trim(),c=TP[ct],L=[`Keperluan: ${c.t}`,`Nama: ${v('cfNama')||'-'}`,`No. WA: ${v('cfHp')||'-'}`];
+ if(c.v){if(v('cfTgl'))L.push(`${c.tg||'Rencana kunjungan'}: ${fdate(v('cfTgl'))}`);if(v('cfJml'))L.push(`${c.jl||'Jumlah orang'}: ${v('cfJml')}`)}
+ L.push(`Pesan: ${v('cfMsg')||'-'}`);return L};
+function cfSum(){$('cfSum').innerHTML='<b>Pesan yang akan dikirim</b>'+esc(cfLines().join('\n'))}
+const cfm=$('cf');let cfLast=null;
+function openCF(k){cfLast=document.activeElement;prefill();setCT(k);cfm.classList.add('o');cfm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ setTimeout(()=>{($('cfNama').value?($('cfHp').value?$('cfMsg'):$('cfHp')):$('cfNama')).focus()},80)}
+function closeCF(){if(!cfm.classList.contains('o'))return;cfm.classList.remove('o');cfm.setAttribute('aria-hidden','true');document.body.style.overflow='';cfLast&&cfLast.focus&&cfLast.focus()}
+$('cfX').onclick=closeCF;cfm.addEventListener('click',e=>{if(e.target===cfm)closeCF()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCF()});
+$('cfTop').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCT(b.dataset.k)});
+$('cfNote').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;closeCF();if(a.dataset.r)setTab(a.dataset.r)});
+$('cfForm').addEventListener('input',cfSum);
+document.addEventListener('input',e=>{const el=e.target;if(!el.classList?.contains('bad'))return;el.classList.remove('bad');const f=el.closest('form,.bx');if(f&&!f.querySelector('.bad'))f.querySelector('.err')?.classList.remove('on')});
+document.addEventListener('click',e=>{const a=e.target.closest('.js-form');if(!a)return;e.preventDefault();openCF(a.dataset.topic||'info')});
+$('cfForm').addEventListener('submit',e=>{e.preventDefault();const n=$('cfNama').value.trim(),h=$('cfHp').value.trim();
+ const bad=[!n&&'cfNama',!okHp(h)&&'cfHp'].filter(Boolean);for(const id of ['cfNama','cfHp'])$(id).classList.toggle('bad',bad.includes(id));
+ if(bad.length){$('cfErr').classList.add('on');$(bad[0]).focus();return}$('cfErr').classList.remove('on');ME.set({n,h});
+ open(`Halo Batu Story 👋\n\n${cfLines().join('\n')}`);closeCF();$('cfMsg').value='';prefill()});
+for(const id of ['rNama','rHp','oNama','oHp'])$(id)?.addEventListener('change',()=>ME.set(id.endsWith('Hp')?{h:$(id).value.trim()}:{n:$(id).value.trim()}));
+prefill();
 
 // reveal + counters + nav
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -40px'});
