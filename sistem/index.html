@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portal Tim Batu Story</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e9e3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BS Sistem">
+<link rel="apple-touch-icon" href="../img/logo.webp">
+<link rel="icon" href="../img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1e9e3e;--gd:#16792f;--gold:#c9961a;--cream:#fffaea;--ink:#13261b;--mute:#4c6154;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.hero{background:linear-gradient(180deg,rgba(19,38,27,.55),rgba(19,38,27,.88)),url(../img/sm/toko.webp) center/cover;color:#fff;padding:calc(28px + env(safe-area-inset-top)) 18px 34px}
+.w{max-width:980px;margin:0 auto}
+.logo{height:46px;background:#fff;border-radius:10px;padding:6px 10px}
+h1{font:700 clamp(32px,7vw,52px)/1.05 "Playfair Display",Georgia,serif;margin:18px 0 10px}
+.hero p{max-width:60ch;margin:0 0 20px;text-align:justify;opacity:.95}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 24px;background:var(--gold);color:#13261b;border-radius:12px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:420px}
+.go:focus-visible,.d:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{padding:28px 18px 50px}
+h2{font:700 26px/1.15 "Playfair Display",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;text-align:justify}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.d{display:block;background:#fff;border:1px solid #e6dcc0;border-left:5px solid var(--g);border-radius:12px;padding:14px 16px;text-decoration:none;min-height:44px}
+.d b{display:block;font-size:17px}.d span{font-size:14px;color:var(--mute)}
+.d:hover{border-left-color:var(--gold)}
+ol{padding-left:20px;margin:0}ol li{margin:8px 0;text-align:justify}
+.box{background:#fff;border:1px solid #e6dcc0;border-radius:12px;padding:18px 20px;margin-top:26px}
+.note{font-size:14px;color:var(--mute);text-align:justify}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 18px 30px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <img class="logo" src="../img/logo.webp" alt="Batu Story">
+ <h1>Portal Tim Batu Story</h1>
+ <p>Satu pintu untuk seluruh divisi: penerimaan barang dari supplier, stok gudang, display, kasir, kebersihan, keamanan, hingga laporan Direktur. Masuk memakai akun BS Admin, isi nama petugas, lalu pilih divisi Anda.</p>
+ <a class="go" id="go" href="https://claude.ai/artifact/QX5UhSWrhUeGigjY6DD8df">Buka Control Center →</a>
+</div></header>
+<main class="w">
+ <h2>Langsung ke divisi</h2>
+ <p class="sub">Simpan tautan divisi Anda di layar utama HP agar sekali sentuh langsung terbuka.</p>
+ <div class="grid" id="grid"></div>
+ <div class="box">
+  <h2>Pasang di layar utama</h2>
+  <ol>
+   <li><b>iPhone / iPad (Safari):</b> buka halaman divisi Anda, ketuk tombol Bagikan, lalu pilih <i>Tambah ke Layar Utama</i>.</li>
+   <li><b>Android (Chrome):</b> ketuk menu titik tiga, lalu pilih <i>Tambahkan ke layar utama</i> atau <i>Instal aplikasi</i>.</li>
+   <li><b>Komputer / tablet:</b> tandai halaman ini sebagai bookmark atau sematkan tab di browser.</li>
+  </ol>
+  <p class="note">Data tersimpan aman di Batu Story Control Center dan hanya bisa dibuka oleh akun yang diberi akses oleh pengelola. Bila muncul halaman masuk, gunakan akun BS Admin. Jangan membagikan kata sandi akun kepada pihak di luar tim.</p>
+ </div>
+</main>
+<footer>Batu Story Oleh-Oleh · Kota Batu · halaman internal tim</footer>
+<script>
+{
+const APP='https://claude.ai/artifact/QX5UhSWrhUeGigjY6DD8df';
+const D=[['dashboard','Dashboard','Ringkasan & tindakan'],['gudang','Gudang','Supplier, stok, expired'],['pramuniaga','Pramuniaga','Display & kiriman'],['kasir','Kasir','Transaksi & tutup kas'],['keuangan','Keuangan','Laba, kas, biaya'],['marketing','Marketing','Rombongan & ABC'],['kreatif','Digital Kreatif','Konten & prospek'],['kebersihan','Cleaning Service','Checklist + foto'],['satpam','Satpam','Patroli & parkir'],['direktur','Direktur','Persetujuan & evaluasi'],['produk','Master Produk','Harga & data produk'],['ekspor','Ekspor Data','Unduh CSV']];
+document.getElementById('grid').innerHTML=D.map(([k,l,s])=>`<a class="d" href="${APP}#${k}"><b>${l}</b><span>${s}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
